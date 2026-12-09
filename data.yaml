@@ -1,0 +1,9 @@
+# Dataset config for train.py. Match these to the dataset you download.
+path: dataset
+train: train/images
+val: valid/images
+test: test/images
+
+names:
+  0: gun
+  1: knife
