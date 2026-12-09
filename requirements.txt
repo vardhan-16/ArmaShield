@@ -1,3 +1,6 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
 ultralytics>=8.0
 opencv-python>=4.8
-gradio>=5.0
+streamlit>=1.35

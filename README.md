@@ -1,14 +1,3 @@
----
-title: ArmaShield Weapon Detection
-emoji: 🛡️
-colorFrom: red
-colorTo: gray
-sdk: gradio
-sdk_version: 6.33.0
-app_file: app.py
-pinned: false
----
-
 # ArmaShield: AI-Based Weapon Detection System
 
 Real-time weapon detection on live CCTV / webcam / video feeds using **YOLOv8** and **OpenCV**.
@@ -27,7 +16,8 @@ plays an alarm, saves a snapshot and logs the event.
 ## Project structure
 ```
 ArmaShield/
-├── app.py            # web demo (Gradio) for Hugging Face Spaces
+├── streamlit_app.py  # web demo (Streamlit), deployed on Streamlit Community Cloud
+├── app.py            # alternative web demo (Gradio, local)
 ├── detect.py         # real-time detection (desktop app)
 ├── alerts.py         # alarm, snapshot and CSV logging
 ├── train.py          # train a custom weapon model
@@ -44,10 +34,14 @@ pip install -r requirements.txt
 ```
 
 ## Web demo
+**Live demo:** _add your Streamlit link here_
+
 ```
-python app.py
+streamlit run streamlit_app.py
 ```
-Opens http://127.0.0.1:7860 with image, live webcam and video detection. The same `app.py` is deployed on Hugging Face Spaces.
+Image upload, webcam photo and video detection in the browser.
+
+Alternative Gradio version with live webcam streaming (local only): `pip install gradio` then `python app.py`.
 
 ## Run (desktop app with alarm)
 ```
