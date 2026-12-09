@@ -1,8 +1,10 @@
-# Dataset config for train.py. Match these to the dataset you download.
+# Dataset config for train.py (YOLO format).
+# Dataset: HARIS Weapon Detection Dataset (curated), CC-BY-4.0
+# https://huggingface.co/datasets/Turki-Alshuaibi/haris-weapon-detection-dataset-curated
+# Relative paths are resolved from this file's folder.
 path: dataset
 train: train/images
-val: valid/images
-test: test/images
+val: val/images
 
 names:
   0: gun

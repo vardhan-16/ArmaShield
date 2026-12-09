@@ -20,10 +20,12 @@ ArmaShield/
 ├── app.py            # alternative web demo (Gradio, local)
 ├── detect.py         # real-time detection (desktop app)
 ├── alerts.py         # alarm, snapshot and CSV logging
-├── train.py          # train a custom weapon model
+├── train.py          # train the gun + knife model
+├── train_colab.ipynb # same training on a free Colab GPU
+├── download_dataset.py
 ├── data.yaml         # dataset config
 ├── requirements.txt
-├── models/best.pt    # your trained model (created by train.py)
+├── models/best.pt    # trained gun + knife model
 ├── alerts/           # snapshots + alert_log.csv (created at runtime)
 └── output/           # saved results (created at runtime)
 ```
@@ -53,20 +55,26 @@ python detect.py --conf 0.5 --persist 5 --no-sound
 ```
 Press **Q** to quit.
 
-Without a trained model, the app uses the pretrained COCO `yolov8n.pt`, which can detect
-**knife, scissors and baseball bat** but **not guns**. Train a custom model for guns (below).
+The app uses the custom trained model `models/best.pt` (classes: **gun, knife**).
+If that file is missing, it falls back to the pretrained COCO `yolov8n.pt`, which detects knife,
+scissors and baseball bat but **not guns**.
 
-## Train a custom gun + knife model
-1. Download a weapon dataset in **YOLOv8 format** (e.g. search "weapon detection" on
-   https://universe.roboflow.com) and extract it into `dataset/`.
-2. Update `data.yaml` with the dataset's folders and class names.
-3. Train (CPU works but is slow; use Google Colab with a free GPU for faster training):
-   ```
-   python train.py --epochs 50
-   python train.py --epochs 50 --device 0     # with GPU
-   ```
-4. The script prints **precision, recall, mAP50 and mAP50-95** and saves `models/best.pt`.
-   `detect.py` uses it automatically.
+## Dataset
+[HARIS Weapon Detection Dataset (curated)](https://huggingface.co/datasets/Turki-Alshuaibi/haris-weapon-detection-dataset-curated),
+licensed CC-BY-4.0. About 11.5k images in YOLO format with two classes, `gun` and `knife`, including
+"hard negative" CCTV frames with no weapon to reduce false alarms.
+
+## Train the gun + knife model
+**On a CPU laptop** (random subset, smaller images):
+```
+python download_dataset.py --train 2600 --val 500
+python train.py --epochs 25 --imgsz 416
+```
+**On a free Google Colab GPU** (full dataset, best accuracy): open `train_colab.ipynb` in Colab,
+choose *Runtime → T4 GPU* and run all cells.
+
+Training uses transfer learning from YOLOv8n, prints **precision, recall, mAP50 and mAP50-95**,
+and saves `models/best.pt`, which all the apps use automatically.
 
 ## How it works
 1. OpenCV reads the video stream frame by frame.
